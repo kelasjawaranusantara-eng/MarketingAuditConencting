@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI Marketing Diagnostic — Cek Kesehatan Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #1B2E4B;
+    --teal:    #0A7E6E;
+    --teal-lt: #E6F5F2;
+    --amber:   #D97706;
+    --amber-lt:#FEF3C7;
+    --red:     #DC2626;
+    --red-lt:  #FEE2E2;
+    --ink:     #1C1C1C;
+    --mist:    #F7F8FA;
+    --line:    #E4E7EC;
+    --text2:   #6B7280;
+    --text3:   #9CA3AF;
+    --white:   #FFFFFF;
+
+    --l1: #DC2626; --l1-lt: #FEE2E2; --l1-med: #FCA5A5;
+    --l2: #D97706; --l2-lt: #FEF3C7; --l2-med: #FCD34D;
+    --l3: #1D4ED8; --l3-lt: #EFF6FF; --l3-med: #93C5FD;
+    --l4: #0A7E6E; --l4-lt: #E6F5F2; --l4-med: #6EE7D8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--mist);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 48px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 20%, rgba(10,126,110,0.3) 0%, transparent 70%);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+  }
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+  }
+  .brand-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: #6EE7D8; }
+  .header-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 580px;
+    margin-bottom: 36px;
+  }
+
+  /* ── SCORE OVERVIEW ── */
+  .score-bar-wrap {
+    background: rgba(255,255,255,0.07);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 0;
+    margin-top: 8px;
+  }
+  .score-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .total-score-display {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .total-score-num {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+    transition: all 0.3s;
+  }
+  .total-score-denom { font-size: 16px; color: rgba(255,255,255,0.4); }
+  .layer-scores {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .ls-item { }
+  .ls-label { font-size: 10px; color: rgba(255,255,255,0.5); margin-bottom: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .ls-track { height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+  .ls-fill { height: 100%; border-radius: 2px; transition: width 0.4s ease; }
+  .ls-num { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+  /* ── MAIN ── */
+  .main { max-width: 860px; margin: 0 auto; padding: 40px 32px 80px; }
+
+  /* ── INTRO BOX ── */
+  .intro-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .intro-col-title { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: 10px; }
+  .how-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .how-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: white; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .how-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .how-text b { color: var(--ink); }
+  .score-legend { display: flex; flex-direction: column; gap: 8px; }
+  .leg-item { display: flex; gap: 10px; align-items: flex-start; }
+  .leg-badge { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  .leg-0 { background: var(--red-lt); }
+  .leg-1 { background: var(--amber-lt); }
+  .leg-2 { background: var(--teal-lt); }
+  .leg-text { font-size: 13px; color: var(--text2); line-height: 1.4; }
+  .leg-text b { color: var(--ink); }
+
+  /* ── LAYER SECTION ── */
+  .layer-section { margin-bottom: 40px; }
+  .layer-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 14px 14px 0 0;
+    margin-bottom: 0;
+  }
+  .lh-1 { background: var(--l1); }
+  .lh-2 { background: var(--l2); }
+  .lh-3 { background: var(--l3); }
+  .lh-4 { background: var(--l4); }
+  .layer-icon { font-size: 28px; }
+  .layer-meta { flex: 1; }
+  .layer-num-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 2px; }
+  .layer-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: white; margin-bottom: 2px; }
+  .layer-question { font-size: 13px; color: rgba(255,255,255,0.75); font-style: italic; }
+  .layer-score-badge {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .lsb-num { font-size: 28px; font-weight: 600; color: white; font-variant-numeric: tabular-nums; line-height: 1; }
+  .lsb-denom { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  .questions-block {
+    background: var(--white);
+    border-radius: 0 0 14px 14px;
+    border: 1px solid var(--line);
+    border-top: none;
+    overflow: hidden;
+  }
+
+  /* ── QUESTION ── */
+  .question-item {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.15s;
+  }
+  .question-item:last-child { border-bottom: none; }
+  .question-item:hover { background: #FAFBFC; }
+
+  .q-top { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+  .q-num-badge {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+    color: white; margin-top: 1px;
+  }
+  .qn-1 { background: var(--l1); }
+  .qn-2 { background: var(--l2); }
+  .qn-3 { background: var(--l3); }
+  .qn-4 { background: var(--l4); }
+
+  .q-text-wrap { flex: 1; }
+  .q-text { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.55; margin-bottom: 5px; }
+  .q-context { font-size: 12px; color: var(--text2); line-height: 1.5; font-style: italic; }
+
+  .q-options { display: flex; flex-direction: column; gap: 6px; padding-left: 42px; }
+  .q-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .q-option:hover { border-color: var(--text3); background: #FAFBFC; }
+  .q-option.selected-0 { border-color: var(--red); background: var(--red-lt); }
+  .q-option.selected-1 { border-color: var(--amber); background: var(--amber-lt); }
+  .q-option.selected-2 { border-color: var(--teal); background: var(--teal-lt); }
+
+  .opt-score {
+    width: 22px; height: 22px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .os-0 { background: var(--red-lt); color: var(--red); }
+  .os-1 { background: var(--amber-lt); color: var(--amber); }
+  .os-2 { background: var(--teal-lt); color: var(--teal); }
+  .q-option.selected-0 .os-0 { background: var(--red); color: white; }
+  .q-option.selected-1 .os-1 { background: var(--amber); color: white; }
+  .q-option.selected-2 .os-2 { background: var(--teal); color: white; }
+
+  .opt-text { font-size: 13px; color: var(--ink); line-height: 1.45; }
+
+  /* ── RESULT PANEL ── */
+  .result-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 40px;
+    display: none;
+  }
+  .result-panel.visible { display: block; }
+  .result-title { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--navy); margin-bottom: 6px; }
+  .result-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; }
+
+  .result-score-big {
+    text-align: center;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+  }
+  .rsb-num { font-size: 72px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .rsb-label { font-size: 18px; font-weight: 600; }
+  .rsb-desc { font-size: 13px; opacity: 0.8; margin-top: 8px; max-width: 420px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+  .result-layers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+  .rl-card { padding: 16px; border-radius: 12px; border: 1px solid var(--line); }
+  .rl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .rl-name { font-size: 13px; font-weight: 600; }
+  .rl-score { font-size: 16px; font-weight: 700; }
+  .rl-bar-wrap { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+  .rl-bar { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+  .rl-status { font-size: 11px; font-weight: 500; }
+
+  .result-rec {
+    background: var(--navy);
+    color: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+  .rr-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .rr-title { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 10px; }
+  .rr-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 16px; }
+  .rr-cta {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s;
+  }
+  .rr-cta:hover { opacity: 0.85; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+  }
+  .prog-bar-bg { width: 80px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; overflow: hidden; }
+  .prog-bar-fill { height: 100%; background: #4ADE80; border-radius: 2px; transition: width 0.3s; }
+
+  @media (max-width: 640px) {
+    .intro-box { grid-template-columns: 1fr; }
+    .layer-scores { grid-template-columns: repeat(2, 1fr); }
+    .result-layers { grid-template-columns: 1fr; }
+    .main { padding: 24px 16px 80px; }
+    .header-inner { padding: 0 16px; }
+    .score-bar-inner { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="brand-tag"><span class="brand-dot"></span>Connecting Indonesia × Teman Bertumbuh</div>
+    <h1>Cek Kesehatan<br><em>Marketing</em>-mu</h1>
+    <p class="header-sub">40 pertanyaan untuk mendiagnosa di layer mana marketing bisnismu paling bermasalah — sebelum kamu keluar uang lebih banyak untuk solusi yang salah.</p>
+  </div>
+  <div class="score-bar-wrap">
+    <div class="score-bar-inner">
+      <div class="total-score-display">
+        <span class="total-score-num" id="totalNum">0</span>
+        <span class="total-score-denom">/80</span>
+      </div>
+      <div class="layer-scores">
+        <div class="ls-item">
+          <div class="ls-label">Clarity</div>
+          <div class="ls-track"><div class="ls-fill" id="fill1" style="width:0%;background:var(--l1)"></div></div>
+          <div class="ls-num" id="ls1">0/20</div>
+        </div>
+        <div class="ls-item">
+          <div class="ls-label">Channel</div>
+          <div class="ls-track"><div class="ls-fill" id="fill2" style="width:0%;background:var(--l2)"></div></div>
+          <div class="ls-num" id="ls2">0/20</div>
+        </div>
+        <div class="ls-item">
+          <div class="ls-label">Message</div>
+          <div class="ls-track"><div class="ls-fill" id="fill3" style="width:0%;background:var(--l3)"></div></div>
+          <div class="ls-num" id="ls3">0/20</div>
+        </div>
+        <div class="ls-item">
+          <div class="ls-label">Measurement</div>
+          <div class="ls-track"><div class="ls-fill" id="fill4" style="width:0%;background:var(--l4)"></div></div>
+          <div class="ls-num" id="ls4">0/20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    <div>
+      <div class="intro-col-title">Cara mengisi</div>
+      <div class="how-item"><div class="how-dot">1</div><div class="how-text">Jawab <b>jujur</b> — ini bukan ujian. Semakin jujur jawabanmu, semakin akurat diagnosanya.</div></div>
+      <div class="how-item"><div class="how-dot">2</div><div class="how-text">Pilih jawaban yang paling <b>menggambarkan kondisi nyata</b> hari ini, bukan kondisi ideal.</div></div>
+      <div class="how-item"><div class="how-dot">3</div><div class="how-text">Ada <b>40 pertanyaan</b> dalam 4 layer. Selesaikan semua untuk hasil yang akurat.</div></div>
+      <div class="how-item"><div class="how-dot">4</div><div class="how-text">Hasil dan interpretasi muncul <b>otomatis</b> setelah semua pertanyaan dijawab.</div></div>
+    </div>
+    <div>
+      <div class="intro-col-title">Sistem skoring</div>
+      <div class="score-legend">
+        <div class="leg-item"><div class="leg-badge leg-0">🔴</div><div class="leg-text"><b>0 poin</b> — Belum ada / kondisi kritis. Ini area yang paling perlu perhatian segera.</div></div>
+        <div class="leg-item"><div class="leg-badge leg-1">🟡</div><div class="leg-text"><b>1 poin</b> — Ada tapi belum konsisten atau masih lemah. Perlu penguatan.</div></div>
+        <div class="leg-item"><div class="leg-badge leg-2">🟢</div><div class="leg-text"><b>2 poin</b> — Sudah ada, konsisten, dan terstruktur dengan baik.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER 1: CLARITY -->
+  <div class="layer-section">
+    <div class="layer-header lh-1">
+      <div class="layer-icon">🎯</div>
+      <div class="layer-meta">
+        <div class="layer-num-label">Layer 1 dari 4</div>
+        <div class="layer-title">Clarity Check</div>
+        <div class="layer-question">"Kamu tahu dengan pasti sedang bicara ke siapa?"</div>
+      </div>
+      <div class="layer-score-badge">
+        <div class="lsb-num" id="score1">0</div>
+        <div class="lsb-denom">/20 poin</div>
+      </div>
+    </div>
+    <div class="questions-block" id="layer1">
+
+      <div class="question-item" data-layer="1" data-q="1">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">1</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah kamu bisa menyebutkan dengan spesifik siapa satu orang yang paling sering membeli produkmu — termasuk usianya, pekerjaannya, dan alasan utamanya beli?</div>
+            <div class="q-context">Konteks: Target market yang terlalu luas ("semua orang") adalah penyebab nomor satu iklan tidak efisien. Semakin spesifik profilnya, semakin tajam pesan yang bisa dibuat.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,1,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Belum pernah dipikirkan secara spesifik — masih "semua kalangan" atau rentang usia yang sangat lebar.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,1,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada gambaran umum di kepala, tapi belum pernah ditulis atau didiskusikan bersama tim secara formal.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,1,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada persona tertulis yang spesifik — termasuk profil, pain point, dan motivasi beli — dan seluruh tim tahu.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="2">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">2</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Dari data penjualan atau feedback pelanggan, apakah kamu tahu masalah spesifik apa yang paling sering mendorong orang untuk membeli produkmu?</div>
+            <div class="q-context">Konteks: Produk yang dibeli bukan karena fiturnya, tapi karena menyelesaikan masalah tertentu. Mengetahui masalah ini memungkinkan pesan marketing yang jauh lebih resonan.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,2,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak tahu — belum pernah dikumpulkan data atau feedback tentang ini secara sistematis.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,2,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada perkiraan berdasarkan intuisi atau obrolan informal, tapi belum pernah dikonfirmasi dengan data nyata.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,2,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Tahu dengan jelas — ada data dari survey, review, atau wawancara pelanggan yang mengkonfirmasi ini.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="3">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">3</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada satu kalimat yang jelas menjelaskan kenapa pelanggan harus memilih produkmu dibanding semua alternatif yang ada — dan apakah kalimat ini konsisten dipakai di semua komunikasi?</div>
+            <div class="q-context">Konteks: Ini adalah "value proposition" — klaim utama yang membedakan bisnis dari kompetitor. Tanpa ini, marketing terasa seperti berteriak tanpa arah yang jelas.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,3,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Belum ada — setiap konten atau iklan dibuat dengan pesan yang berbeda-beda tergantung siapa yang buat.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,3,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada, tapi masih umum dan tidak tajam — atau berbeda-beda di setiap platform yang dipakai.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,3,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada, spesifik, dan dipakai konsisten di semua touchpoint — website, iklan, konten, hingga caption produk.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="4">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">4</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah kamu tahu siapa kompetitor utamamu dan apa yang benar-benar membedakan bisnismu dari mereka di mata pelanggan — bukan dari perspektif internal?</div>
+            <div class="q-context">Konteks: Diferensiasi yang dirasakan pelanggan jauh lebih penting dari diferensiasi yang kamu klaim. Banyak bisnis mengira unggul di satu hal, tapi pelanggan tidak merasakannya.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,4,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Belum pernah melakukan analisis kompetitor secara serius atau belum tahu apa yang benar-benar membedakan bisnis ini.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,4,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada gambaran tentang kompetitor, tapi diferensiasinya masih berdasarkan asumsi internal — belum pernah dikonfirmasi dari sisi pelanggan.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,4,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada analisis kompetitor yang jelas dan diferensiasi yang sudah dikonfirmasi melalui feedback pelanggan nyata.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="5">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">5</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada segmentasi pelanggan yang jelas — misalnya mengelompokkan pembeli berdasarkan kebutuhan berbeda — dan apakah strategi marketing berbeda untuk setiap segmen?</div>
+            <div class="q-context">Konteks: Satu produk bisa punya beberapa tipe pembeli dengan motivasi berbeda. Marketing yang efisien menyesuaikan pesan untuk setiap kelompok, bukan satu pesan untuk semua.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,5,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Semua pelanggan diperlakukan sama — satu pesan untuk semua orang di semua situasi.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,5,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit perbedaan pendekatan tapi belum sistematis — lebih ke intuisi daripada strategi yang terencana.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,5,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada segmentasi yang jelas dengan pesan dan pendekatan yang berbeda untuk setiap kelompok pelanggan.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="6">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">6</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah kamu tahu di mana pelanggan idealmu biasanya mencari solusi sebelum akhirnya menemukan produkmu — platform apa, konten apa, orang siapa yang mereka percaya?</div>
+            <div class="q-context">Konteks: Memahami "discovery journey" pelanggan menentukan di mana seharusnya marketing diletakkan. Hadir di tempat yang salah berarti pesan yang bagus pun tidak akan dilihat orang yang tepat.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,6,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak tahu — belum pernah ditanyakan ke pelanggan atau ditelusuri secara serius.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,6,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada perkiraan berdasarkan asumsi — misalnya "mereka pasti di Instagram" — tapi belum pernah diverifikasi.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,6,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Tahu dengan jelas — didapat dari data, survey pelanggan, atau analisis langsung tentang journey mereka sebelum beli.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="7">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">7</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah positioning bisnismu sudah jelas — apakah kamu bermain di "harga terbaik", "kualitas premium", "paling nyaman", atau niche spesifik tertentu — dan apakah ini konsisten?</div>
+            <div class="q-context">Konteks: Bisnis yang tidak punya positioning jelas cenderung terseret ke perang harga. Positioning yang kuat memungkinkan marketing yang lebih efisien karena pesan menjadi jauh lebih terarah.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,7,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Belum pernah dipikirkan secara eksplisit — mengikuti apa yang sedang tren atau apa yang kompetitor lakukan.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,7,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada gambaran positioning tapi belum konsisten — kadang bermain di harga, kadang di kualitas, tergantung situasi.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,7,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Positioning jelas dan konsisten — semua keputusan marketing (harga, konten, channel) selaras dengan positioning ini.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="8">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">8</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada pemahaman yang jelas tentang "customer journey" — dari pertama kenal brand hingga akhirnya beli — dan apakah ada konten atau touchpoint di setiap tahapnya?</div>
+            <div class="q-context">Konteks: Banyak bisnis hanya fokus pada tahap "siap beli" dan mengabaikan tahap awareness dan consideration. Akibatnya pipeline pelanggan baru menjadi sangat kering.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,8,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada — semua konten dan iklan langsung mendorong untuk beli tanpa membangun awareness atau trust terlebih dahulu.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,8,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit konten untuk awareness, tapi belum terstruktur sebagai sistem yang kohesif dari awareness ke konversi.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,8,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada peta customer journey yang jelas dengan konten dan touchpoint yang direncanakan di setiap tahapnya.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="9">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">9</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Seberapa sering kamu atau tim berbicara langsung dengan pelanggan — bukan lewat komentar atau DM, tapi percakapan yang benar-benar menggali kenapa mereka beli atau tidak beli?</div>
+            <div class="q-context">Konteks: Intuisi tentang pelanggan seringkali salah. Percakapan langsung yang terjadwal adalah cara paling murah untuk menghindari kesalahan strategi yang mahal.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,9,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Hampir tidak pernah — semua asumsi tentang pelanggan berasal dari internal atau data platform saja.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,9,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Kadang-kadang, tapi tidak terjadwal — lebih ke obrolan yang terjadi secara kebetulan, bukan riset yang disengaja.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,9,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Rutin — ada jadwal atau sistem untuk berbicara langsung dengan pelanggan dan mengumpulkan insight secara terstruktur.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="1" data-q="10">
+        <div class="q-top">
+          <div class="q-num-badge qn-1">10</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah semua orang di tim marketing (atau kamu sendiri) bisa dengan yakin menjawab: "Siapa target kita, apa masalah mereka, dan kenapa kita solusi terbaik untuk mereka?" — dengan jawaban yang sama?</div>
+            <div class="q-context">Konteks: Ketidakselarasan internal tentang target dan positioning adalah penyebab tersembunyi banyak kampanye yang tidak konsisten. Tim yang berbeda arah menghasilkan konten yang tidak kohesif.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,1,10,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak — setiap orang akan menjawab berbeda, atau belum pernah dibahas secara eksplisit sebagai tim.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,10,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Sebagian besar selaras, tapi ada beberapa gap atau nuansa yang berbeda antar anggota tim.</div></div>
+          <div class="q-option" onclick="selectOption(this,1,10,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Semua orang di tim bisa menjawab dengan konsisten — karena ada dokumen atau sesi alignment yang dilakukan secara berkala.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LAYER 2: CHANNEL -->
+  <div class="layer-section">
+    <div class="layer-header lh-2">
+      <div class="layer-icon">📡</div>
+      <div class="layer-meta">
+        <div class="layer-num-label">Layer 2 dari 4</div>
+        <div class="layer-title">Channel Check</div>
+        <div class="layer-question">"Kamu hadir di tempat yang tepat, dengan intensitas yang tepat?"</div>
+      </div>
+      <div class="layer-score-badge">
+        <div class="lsb-num" id="score2">0</div>
+        <div class="lsb-denom">/20 poin</div>
+      </div>
+    </div>
+    <div class="questions-block" id="layer2">
+
+      <div class="question-item" data-layer="2" data-q="11">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">11</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah kamu tahu dengan pasti channel mana yang menghasilkan penjualan atau leads terbanyak — dan apakah alokasi budget sudah proporsional dengan kontribusi channel tersebut?</div>
+            <div class="q-context">Konteks: Banyak bisnis menghabiskan budget besar di channel yang terasa "ramai" tapi tidak menghasilkan — sambil mengabaikan channel yang sebenarnya paling efektif. Data menentukan alokasi, bukan feeling.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,11,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak tahu — budget dialokasikan berdasarkan kebiasaan atau intuisi, bukan berdasarkan data kontribusi tiap channel.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,11,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada perkiraan channel mana yang paling efektif, tapi belum ada data yang membuktikannya secara konkret.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,11,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Tahu dengan jelas — ada data kontribusi per channel dan budget dialokasikan proporsional berdasarkan data tersebut.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="12">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">12</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Berapa banyak channel marketing yang aktif saat ini? Dan apakah semua channel tersebut dikelola dengan baik atau ada yang terbengkalai karena kekurangan kapasitas?</div>
+            <div class="q-context">Konteks: "Hadir di mana-mana" terdengar bagus tapi bisa kontraproduktif. Channel yang dikelola setengah-setengah lebih buruk dari tidak ada channel sama sekali — karena menciptakan kesan tidak profesional.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,12,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Ada banyak channel tapi sebagian besar tidak aktif atau diupdate secara tidak konsisten karena kekurangan tenaga.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,12,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Jumlah channel masih dalam kapasitas tim, tapi belum ada evaluasi apakah semua channel tersebut benar-benar dibutuhkan.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,12,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Jumlah channel disesuaikan dengan kapasitas tim — ada keputusan sadar untuk fokus di beberapa channel saja dan melakukannya dengan baik.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="13">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">13</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada strategi yang berbeda untuk setiap channel — atau konten yang sama hanya di-copy-paste ke semua platform tanpa adaptasi?</div>
+            <div class="q-context">Konteks: Setiap platform punya "bahasa" dan ekspektasi audiens yang berbeda. Konten TikTok yang efektif sangat berbeda dari konten Instagram atau LinkedIn. Copy-paste tanpa adaptasi biasanya underperform.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,13,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Konten di-copy-paste ke semua platform — format, caption, dan visual yang sama persis tanpa adaptasi apapun.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,13,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit penyesuaian (misalnya ukuran gambar), tapi strategi dan angle konten masih sama untuk semua platform.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,13,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada strategi konten yang berbeda untuk setiap channel — format, tone, dan tujuan konten disesuaikan dengan karakteristik platform.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="14">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">14</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada channel "owned" yang kamu miliki sepenuhnya — seperti database email, WhatsApp list, atau komunitas — yang tidak bergantung pada algoritma platform?</div>
+            <div class="q-context">Konteks: Bisnis yang 100% bergantung pada Instagram atau TikTok sangat rentan — perubahan algoritma bisa memangkas jangkauan dalam semalam. Channel owned adalah aset yang tidak bisa diambil algoritma.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,14,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada — semua marketing bergantung sepenuhnya pada platform pihak ketiga (Instagram, TikTok, marketplace).</div></div>
+          <div class="q-option" onclick="selectOption(this,2,14,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit — misalnya grup WA kecil atau email list — tapi belum dikelola secara aktif dan strategis.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,14,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada channel owned yang aktif dan terus dibangun — database WA, email list, atau komunitas yang dikelola secara konsisten.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="15">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">15</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Jika kamu menjalankan iklan berbayar (Meta Ads, TikTok Ads, Google Ads), apakah ada proses evaluasi rutin untuk memutuskan iklan mana yang dilanjutkan, dihentikan, atau dimodifikasi?</div>
+            <div class="q-context">Konteks: Iklan yang tidak dievaluasi secara rutin adalah mesin bakar uang. Banyak bisnis membiarkan iklan yang underperform berjalan berbulan-bulan karena tidak ada proses review yang terjadwal.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,15,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada evaluasi rutin — iklan dibuat, dijalankan, dan dibiarkan berjalan sampai budget habis atau ada masalah nyata.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,15,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada evaluasi tapi tidak terjadwal — dilakukan hanya saat performa terasa sangat buruk atau ada pertanyaan dari atasan.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,15,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada proses evaluasi yang terjadwal — mingguan atau per campaign — dengan keputusan yang jelas untuk setiap iklan berdasarkan data.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="16">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">16</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah kamu pernah secara sengaja menghentikan satu atau lebih channel marketing karena data menunjukkan channel tersebut tidak efisien — meskipun kamu sudah lama ada di sana?</div>
+            <div class="q-context">Konteks: Kemampuan untuk "berhenti" dari channel yang tidak bekerja adalah tanda kematangan marketing. Banyak bisnis terus bertahan di channel yang tidak efektif karena sunk cost atau karena "sudah terlanjur".</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,16,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak pernah — sekali masuk ke satu channel, biasanya terus dipertahankan meskipun tidak menghasilkan.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,16,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Pernah, tapi keputusannya lebih ke "tidak sempat" daripada keputusan strategis berdasarkan data yang jelas.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,16,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Pernah — ada keputusan sadar berdasarkan data untuk menghentikan channel yang tidak efisien dan mengalihkan resource ke yang lebih efektif.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="17">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">17</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada koordinasi yang jelas antar channel — misalnya konten organik yang mendukung iklan berbayar, atau WA follow-up setelah iklan dilihat — sehingga semua channel bekerja sebagai sistem?</div>
+            <div class="q-context">Konteks: Channel yang bekerja secara terpisah jauh kurang efektif daripada channel yang saling memperkuat. Sinergi antar channel bisa melipatgandakan hasil tanpa menambah budget.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,17,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada — setiap channel berjalan sendiri-sendiri tanpa koordinasi atau strategi yang menghubungkan satu sama lain.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,17,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit koordinasi tapi belum sistematis — lebih ke kebetulan daripada perencanaan yang disengaja.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,17,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada strategi multi-channel yang terintegrasi — setiap channel punya peran yang jelas dan saling mendukung satu sama lain.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="18">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">18</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah kamu pernah bereksperimen dengan channel baru secara terstruktur — dengan budget test yang jelas, durasi yang ditentukan, dan kriteria sukses yang ditetapkan sebelum mulai?</div>
+            <div class="q-context">Konteks: Mencoba channel baru tanpa framework yang jelas seringkali berakhir dengan kesimpulan yang tidak akurat — "channel ini tidak bekerja" padahal sebenarnya eksperimennya yang tidak dirancang dengan baik.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,18,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak — channel baru dicoba secara spontan tanpa framework yang jelas, dan hasilnya sulit dievaluasi secara objektif.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,18,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit struktur tapi belum konsisten — terkadang ada budget test yang jelas, terkadang tidak.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,18,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada framework eksperimen yang jelas — budget test, durasi, dan kriteria sukses selalu ditentukan sebelum mencoba channel baru.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="19">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">19</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah strategi channel marketing sudah mempertimbangkan tahap bisnis saat ini — apakah fokus yang tepat adalah awareness, acquisition, retention, atau kombinasinya?</div>
+            <div class="q-context">Konteks: Channel yang tepat sangat bergantung pada tujuan bisnis saat ini. Bisnis baru butuh awareness. Bisnis yang sudah ada pelanggan butuh retention. Channel yang tidak sesuai tahap bisnis membuang sumber daya.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,19,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Belum pernah dipikirkan — strategi channel lebih mengikuti tren atau apa yang kompetitor lakukan.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,19,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada pertimbangan tapi belum eksplisit — lebih ke intuisi tentang apa yang dibutuhkan saat ini.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,19,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada keputusan sadar tentang fokus berdasarkan tahap bisnis saat ini — dan strategi channel selaras dengan prioritas tersebut.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="2" data-q="20">
+        <div class="q-top">
+          <div class="q-num-badge qn-2">20</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada anggaran marketing yang dialokasikan secara terencana per channel — atau pengeluaran marketing terjadi secara reaktif mengikuti situasi tanpa perencanaan yang jelas?</div>
+            <div class="q-context">Konteks: Budget yang direncanakan memungkinkan komitmen dan optimasi jangka panjang. Budget yang reaktif membuat bisnis selalu bermain di mode "pemadam kebakaran" — keluar uang saat ada masalah, bukan saat ada peluang.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,2,20,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada perencanaan budget — pengeluaran marketing terjadi saat ada kebutuhan mendadak atau saat ada uang lebih.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,20,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada budget bulanan yang ditetapkan, tapi alokasi per channel masih fleksibel dan sering berubah tanpa evaluasi yang jelas.</div></div>
+          <div class="q-option" onclick="selectOption(this,2,20,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada perencanaan budget yang jelas per channel dengan proses review berkala untuk menyesuaikan alokasi berdasarkan performa.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LAYER 3: MESSAGE -->
+  <div class="layer-section">
+    <div class="layer-header lh-3">
+      <div class="layer-icon">💬</div>
+      <div class="layer-meta">
+        <div class="layer-num-label">Layer 3 dari 4</div>
+        <div class="layer-title">Message Check</div>
+        <div class="layer-question">"Pesanmu tentang mereka, atau tentang produkmu?"</div>
+      </div>
+      <div class="layer-score-badge">
+        <div class="lsb-num" id="score3">0</div>
+        <div class="lsb-denom">/20 poin</div>
+      </div>
+    </div>
+    <div class="questions-block" id="layer3">
+
+      <div class="question-item" data-layer="3" data-q="21">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">21</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Coba lihat 5 konten atau iklan terakhir yang dibuat. Apakah lebih banyak yang dimulai dari masalah atau aspirasi pelanggan, atau lebih banyak yang tentang fitur dan keunggulan produk?</div>
+            <div class="q-context">Konteks: Orang tidak beli produk — mereka beli solusi untuk masalah mereka atau jalan menuju versi diri yang lebih baik. Konten yang berpusat pada produk jarang beresonansi sedalam konten yang berpusat pada pelanggan.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,21,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Hampir semua tentang produk — fitur, spesifikasi, keunggulan, atau promosi harga. Jarang sekali tentang pelanggan.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,21,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Campuran — ada yang tentang pelanggan, ada yang tentang produk, tapi belum ada strategi yang jelas kapan memakai pendekatan mana.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,21,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Sebagian besar dimulai dari masalah atau aspirasi pelanggan — produk muncul sebagai solusi, bukan sebagai subjek utama.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="22">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">22</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah brand memiliki "suara" yang konsisten — tone, cara bicara, dan kepribadian yang sama — di semua konten dan platform, sehingga orang bisa mengenali konten CI tanpa melihat logo sekalipun?</div>
+            <div class="q-context">Konteks: Brand voice yang konsisten membangun pengenalan dan kepercayaan. Brand yang berbicara formal di website tapi sangat santai di TikTok tanpa alasan yang jelas menciptakan kesan tidak kohesif.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,22,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak konsisten — tone dan cara bicara berbeda-beda tergantung siapa yang buat konten atau platform apa yang dipakai.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,22,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada konsistensi di beberapa aspek, tapi belum ada panduan brand voice yang formal sehingga masih ada inkonsistensi.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,22,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada brand voice yang terdefinisi dengan jelas dan konsisten di semua platform — ada panduan yang diikuti seluruh tim.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="23">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">23</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada "hero message" — satu pesan utama yang menjadi benang merah semua campaign — atau setiap campaign berjalan dengan pesan yang sama sekali berbeda tanpa koneksi satu sama lain?</div>
+            <div class="q-context">Konteks: Campaign yang saling terkoneksi membangun ingatan merek secara kumulatif. Campaign yang selalu berganti pesan membuat brand harus memulai dari nol di setiap campaign — seperti mengisi ember yang bocor.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,23,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Setiap campaign punya pesan yang berbeda — tidak ada benang merah yang menghubungkan semua komunikasi brand.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,23,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada tema besar yang cukup konsisten, tapi eksekusinya masih terpecah-pecah dan tidak selalu terasa terhubung.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,23,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada hero message yang jelas — semua campaign, konten, dan iklan terhubung ke narasi besar yang sama.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="24">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">24</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah konten yang dibuat melewati "so what test" — apakah setiap konten punya alasan yang jelas kenapa audiens harus peduli, atau konten dibuat hanya untuk mengisi jadwal posting?</div>
+            <div class="q-context">Konteks: "So what?" adalah pertanyaan yang selalu ditanyakan otak audiens saat melihat konten. Konten yang tidak bisa menjawab pertanyaan ini dalam 2 detik pertama akan dilewati tanpa disadari.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,24,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Banyak konten dibuat hanya untuk memenuhi target posting — relevansi untuk audiens jarang dipertanyakan secara eksplisit.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,24,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada perhatian terhadap relevansi tapi belum ada proses formal untuk memastikan setiap konten punya "reason to exist" yang jelas.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,24,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada proses brief atau review konten yang secara eksplisit mempertanyakan relevansi dan nilai setiap konten bagi audiens.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="25">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">25</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah copy (teks) di iklan, konten, dan website sudah spesifik tentang manfaat nyata untuk pelanggan — atau masih generik seperti "kualitas terbaik", "harga terjangkau", "terpercaya"?</div>
+            <div class="q-context">Konteks: Kata-kata seperti "terpercaya", "berkualitas", dan "terjangkau" tidak berarti apa-apa karena semua orang mengklaim hal yang sama. Spesifisitas menciptakan kepercayaan — "dipakai 5.000 pelanggan di Jakarta" jauh lebih kuat dari "banyak pelanggan".</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,25,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Hampir semua copy masih generik — dipenuhi kata-kata seperti "terbaik", "terpercaya", "berkualitas" tanpa bukti spesifik.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,25,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada beberapa yang spesifik tapi belum konsisten — masih banyak copy yang jatuh ke klaim generik karena lebih mudah ditulis.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,25,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Copy sudah spesifik dan berbasis bukti — ada angka, testimonial konkret, atau hasil nyata yang memperkuat setiap klaim.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="26">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">26</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada sistem untuk mengumpulkan dan menggunakan "bahasa pelanggan" — kata-kata dan frasa yang dipakai pelanggan sendiri untuk mendeskripsikan masalah dan produk — dalam konten dan iklan?</div>
+            <div class="q-context">Konteks: Copy yang paling efektif adalah yang menggunakan kata-kata yang sama persis dengan yang dipakai pelanggan. Review produk, DM, dan komentar adalah tambang emas untuk "bahasa pelanggan" yang resonan.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,26,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada — semua copy menggunakan bahasa brand atau bahasa "marketing" yang berbeda dari cara pelanggan berbicara.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,26,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Kadang-kadang mengambil inspirasi dari komentar atau review, tapi belum ada sistem yang terstruktur untuk ini.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,26,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada sistem untuk mengumpulkan "voice of customer" — review, DM, komentar — dan secara aktif digunakan dalam pembuatan konten dan copy iklan.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="27">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">27</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada strategi storytelling yang konsisten — misalnya memperlihatkan proses, orang di balik brand, atau transformasi pelanggan — atau konten lebih bersifat "product catalogue"?</div>
+            <div class="q-context">Konteks: Di era konten yang melimpah, cerita yang autentik lebih menarik perhatian daripada foto produk yang sempurna. Storytelling membangun koneksi emosional yang mendorong loyalitas jangka panjang.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,27,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Konten hampir semuanya tentang produk — foto produk, info produk, promo produk. Sangat sedikit cerita di baliknya.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,27,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada beberapa konten behind-the-scenes atau cerita pelanggan, tapi belum menjadi strategi yang konsisten dan terencana.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,27,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada strategi storytelling yang konsisten — cerita proses, transformasi pelanggan, dan narasi brand menjadi bagian integral dari konten.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="28">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">28</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah setiap konten atau iklan punya "call to action" yang jelas — satu tindakan spesifik yang diharapkan dari audiens — atau seringkali tidak ada CTA sama sekali?</div>
+            <div class="q-context">Konteks: Konten tanpa CTA yang jelas adalah peluang yang terbuang. Audiens yang tertarik tapi tidak tahu harus melakukan apa selanjutnya akan pergi begitu saja. Satu CTA yang spesifik selalu lebih efektif dari tidak ada atau terlalu banyak CTA.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,28,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Jarang ada CTA yang jelas — konten diakhiri begitu saja atau dengan CTA generik seperti "follow terus ya!" tanpa tindakan spesifik.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,28,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada CTA tapi tidak selalu relevan dengan tujuan konten — kadang terlalu banyak CTA dalam satu konten sehingga audiens bingung.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,28,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Setiap konten punya satu CTA yang jelas dan sesuai dengan tahap customer journey audiens yang dituju.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="29">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">29</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada proses A/B testing atau eksperimen pesan — mencoba dua versi headline, visual, atau angle yang berbeda — untuk mengetahui secara objektif mana yang lebih efektif?</div>
+            <div class="q-context">Konteks: Intuisi tentang "pesan mana yang lebih baik" seringkali salah. A/B testing yang sederhana pun bisa mengungkap insight yang tidak pernah terpikirkan sebelumnya dan meningkatkan performa iklan secara signifikan.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,29,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak pernah — selalu pakai satu versi yang dianggap terbaik tanpa pernah membandingkannya dengan alternatif.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,29,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Pernah beberapa kali tapi tidak sistematis — lebih ke mencoba-coba daripada eksperimen yang dirancang dengan metodologi yang jelas.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,29,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada proses A/B testing yang rutin — setiap campaign atau iklan baru selalu ada versi yang dibandingkan dengan parameter yang jelas.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="3" data-q="30">
+        <div class="q-top">
+          <div class="q-num-badge qn-3">30</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah pesan marketing sudah disesuaikan dengan konteks — misalnya pesan berbeda untuk pelanggan baru vs pelanggan lama, atau pesan berbeda saat momen tertentu (harbolnas, ramadan, dll)?</div>
+            <div class="q-context">Konteks: Kontekstualisasi pesan adalah salah satu cara paling efektif untuk meningkatkan relevansi tanpa menambah budget. Pesan yang terasa "tepat waktu" dan "tepat untuk aku" selalu berkinerja lebih baik.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,3,30,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Pesan sama untuk semua — tidak ada penyesuaian berdasarkan status pelanggan, momen, atau konteks spesifik apapun.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,30,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit penyesuaian untuk momen besar (Harbolnas, Lebaran), tapi belum ada segmentasi pesan berdasarkan status pelanggan.</div></div>
+          <div class="q-option" onclick="selectOption(this,3,30,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada kontekstualisasi pesan yang sistematis — pesan berbeda untuk pelanggan baru vs lama, dan ada kalender konten yang mempertimbangkan momen relevan.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LAYER 4: MEASUREMENT -->
+  <div class="layer-section">
+    <div class="layer-header lh-4">
+      <div class="layer-icon">📊</div>
+      <div class="layer-meta">
+        <div class="layer-num-label">Layer 4 dari 4</div>
+        <div class="layer-title">Measurement Check</div>
+        <div class="layer-question">"Kamu tahu dengan pasti mana yang bekerja dan mana yang buang uang?"</div>
+      </div>
+      <div class="layer-score-badge">
+        <div class="lsb-num" id="score4">0</div>
+        <div class="lsb-denom">/20 poin</div>
+      </div>
+    </div>
+    <div class="questions-block" id="layer4">
+
+      <div class="question-item" data-layer="4" data-q="31">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">31</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada KPI (Key Performance Indicator) yang jelas untuk setiap channel marketing — bukan hanya "follower naik" tapi metrik yang terhubung langsung ke pertumbuhan bisnis?</div>
+            <div class="q-context">Konteks: Vanity metrics seperti jumlah followers atau likes terasa bagus tapi tidak menunjukkan dampak bisnis nyata. KPI yang baik adalah yang bisa dijawab: "kalau angka ini naik, bisnis kita lebih baik secara konkret."</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,31,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada KPI yang formal — sukses diukur dari perasaan atau metrik vanity seperti follower dan likes.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,31,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada KPI tapi masih campuran antara vanity metrics dan business metrics — belum semuanya terhubung ke dampak bisnis nyata.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,31,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada KPI yang jelas per channel — semua terhubung ke metrik bisnis nyata seperti revenue, leads, CAC, atau retention rate.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="32">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">32</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada satu tempat (dashboard atau laporan) di mana semua data marketing dari semua channel bisa dilihat sekaligus — tanpa harus membuka 5 platform berbeda secara terpisah?</div>
+            <div class="q-context">Konteks: Data yang tersebar di berbagai platform hampir tidak pernah dianalisis secara menyeluruh karena terlalu merepotkan. Satu tampilan terintegrasi adalah prasyarat untuk pengambilan keputusan yang cepat dan akurat.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,32,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada — data tersebar di banyak platform dan laporan dibuat secara manual saat dibutuhkan saja.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,32,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada laporan tapi tidak terintegrasi — masih harus mengumpulkan data dari beberapa sumber secara manual setiap kali.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,32,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada dashboard terintegrasi yang bisa menampilkan performa semua channel dalam satu tampilan yang mudah dibaca.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="33">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">33</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada ritme review yang terjadwal — misalnya weekly check dan monthly deep dive — di mana tim secara khusus membahas data dan mengambil keputusan berdasarkan temuan?</div>
+            <div class="q-context">Konteks: Data yang tidak di-review tidak berguna. Review yang tidak terjadwal sering tidak terjadi sama sekali — selalu ada hal yang terasa lebih mendesak. Ritme yang terjadwal mengubah review dari niat menjadi kebiasaan.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,33,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada ritme yang terjadwal — review terjadi hanya saat ada masalah atau saat atasan bertanya.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,33,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada review bulanan tapi tidak selalu terjadi dan tidak selalu menghasilkan keputusan yang konkret dan terdokumentasi.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,33,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada ritme review yang konsisten — weekly quick check dan monthly deep dive yang menghasilkan keputusan tertulis dan actionable.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="34">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">34</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah kamu tahu berapa biaya untuk mendapatkan satu pelanggan baru (Customer Acquisition Cost) dan apakah angka ini dibandingkan dengan berapa nilai yang dibawa pelanggan tersebut (Customer Lifetime Value)?</div>
+            <div class="q-context">Konteks: CAC vs LTV adalah rasio paling fundamental dalam marketing. Bisnis yang tidak tahu angka ini tidak bisa tahu apakah mereka sebenarnya untung atau rugi dari setiap rupiah yang dikeluarkan untuk marketing.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,34,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak tahu — belum pernah menghitung berapa biaya untuk mendapatkan satu pelanggan baru secara akurat.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,34,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada perkiraan kasar tentang CAC tapi belum pernah dibandingkan secara formal dengan LTV untuk memastikan profitabilitas marketing.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,34,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Tahu CAC dan LTV dengan cukup akurat — dan rasio keduanya secara aktif dipakai untuk mengambil keputusan budget dan strategi.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="35">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">35</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada sistem untuk mengukur kontribusi marketing terhadap revenue — bukan hanya "berapa yang kita habiskan" tapi "berapa yang kita hasilkan dari pengeluaran itu" secara per channel?</div>
+            <div class="q-context">Konteks: Marketing attribution adalah salah satu hal yang paling sulit tapi paling penting. Bahkan sistem attribution yang sederhana (misalnya tanya pelanggan "kamu tahu kami dari mana?") jauh lebih baik dari tidak ada sama sekali.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,35,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada sistem attribution — tidak bisa tahu dengan pasti mana channel yang berkontribusi pada revenue yang masuk.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,35,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada attribution yang sangat kasar — misalnya hanya dari platform ads saja — tapi belum mencakup semua channel secara holistik.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,35,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada sistem attribution yang cukup komprehensif — bisa melacak kontribusi setiap channel terhadap revenue dengan tingkat akurasi yang reasonable.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="36">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">36</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah keputusan marketing — seperti menambah budget di satu channel, menghentikan campaign, atau mencoba pendekatan baru — dibuat berdasarkan data atau berdasarkan intuisi dan tekanan eksternal?</div>
+            <div class="q-context">Konteks: Ini adalah pertanyaan tentang budaya pengambilan keputusan, bukan hanya tools. Bisnis yang data-driven bukan berarti harus punya sistem yang canggih — tapi setiap keputusan bisa dijelaskan dengan angka yang jelas.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,36,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Sebagian besar berdasarkan intuisi atau tekanan — "coba saja dulu", "kompetitor lagi pakai ini", atau "bos minta coba yang ini".</div></div>
+          <div class="q-option" onclick="selectOption(this,4,36,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Campuran — ada yang berdasarkan data, ada yang berdasarkan intuisi. Belum ada standar yang jelas kapan harus pakai pendekatan mana.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,36,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Sebagian besar berdasarkan data — ada standar bahwa setiap keputusan signifikan harus bisa didukung dengan angka yang jelas.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="37">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">37</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada dokumentasi dari setiap campaign yang pernah dijalankan — apa yang dicoba, hasilnya apa, dan apa yang dipelajari — sehingga tim tidak mengulang kesalahan yang sama?</div>
+            <div class="q-context">Konteks: Tanpa dokumentasi, setiap campaign adalah eksperimen yang hasilnya terlupakan. Bisnis yang tumbuh cepat adalah yang belajar dari setiap campaign — baik yang berhasil maupun yang gagal — dan membangun pengetahuan secara kumulatif.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,37,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada dokumentasi — setiap campaign selesai begitu saja tanpa ada catatan tentang apa yang terjadi dan apa yang dipelajari.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,37,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit dokumentasi tapi tidak konsisten — lebih ke laporan angka daripada insight dan pembelajaran yang bisa diaplikasikan.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,37,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada dokumentasi campaign yang konsisten — termasuk hasil, insight, dan rekomendasi untuk campaign berikutnya — dan mudah diakses tim.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="38">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">38</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah ada target marketing yang spesifik dan terukur untuk kuartal atau tahun ini — bukan hanya "naik" atau "lebih baik", tapi angka konkret yang bisa dikonfirmasi tercapai atau tidak?</div>
+            <div class="q-context">Konteks: Target yang tidak spesifik tidak bisa gagal dan tidak bisa berhasil — dan karena itu tidak mendorong perbaikan. Target SMART (Specific, Measurable, Achievable, Relevant, Time-bound) adalah fondasi perencanaan marketing yang serius.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,38,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak ada target yang spesifik — tujuan marketing masih di level "ingin lebih banyak penjualan" tanpa angka yang konkret.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,38,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada target tapi tidak semuanya spesifik atau terukur — beberapa masih bersifat kualitatif dan sulit dikonfirmasi pencapaiannya.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,38,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Ada target yang spesifik, terukur, dan terbatas waktu untuk setiap aspek marketing yang penting — dan progress-nya dimonitor secara berkala.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="39">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">39</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Apakah tim marketing menggunakan data untuk memprediksi hasil — misalnya "kalau kita tingkatkan budget 20%, kita perkirakan revenue naik X%" — atau hanya menggunakan data untuk melaporkan apa yang sudah terjadi?</div>
+            <div class="q-context">Konteks: Ada dua level penggunaan data: descriptive (apa yang terjadi) dan predictive (apa yang akan terjadi). Bisnis yang hanya menggunakan data secara descriptive selalu bereaksi. Yang menggunakan data secara predictive bisa mengantisipasi dan proaktif.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,39,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Data hanya digunakan untuk melaporkan — tidak ada upaya untuk menggunakan data historis guna memprediksi hasil masa depan.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,39,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Ada sedikit proyeksi berdasarkan tren historis, tapi belum sistematis dan belum menjadi bagian dari perencanaan yang rutin.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,39,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Data digunakan untuk proyeksi — setiap perencanaan campaign disertai estimasi hasil berdasarkan data historis dan benchmark yang jelas.</div></div>
+        </div>
+      </div>
+
+      <div class="question-item" data-layer="4" data-q="40">
+        <div class="q-top">
+          <div class="q-num-badge qn-4">40</div>
+          <div class="q-text-wrap">
+            <div class="q-text">Jika kamu harus memotong budget marketing 50% besok, apakah kamu tahu dengan pasti mana yang pertama dihentikan dan mana yang harus dipertahankan — berdasarkan data kontribusi nyata, bukan feeling?</div>
+            <div class="q-context">Konteks: Pertanyaan ini adalah "stress test" untuk sistem measurement. Bisnis yang bisa menjawab pertanyaan ini dengan yakin berarti pengukurannya sudah cukup matang. Yang tidak bisa menjawab — berarti ada blind spot yang signifikan dalam sistem pengukurannya.</div>
+          </div>
+        </div>
+        <div class="q-options">
+          <div class="q-option" onclick="selectOption(this,4,40,0)"><div class="opt-score os-0">0</div><div class="opt-text">🔴 Tidak bisa menjawab dengan pasti — keputusan seperti ini akan sangat sulit dan kemungkinan besar berdasarkan intuisi atau politik internal.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,40,1)"><div class="opt-score os-1">1</div><div class="opt-text">🟡 Bisa menjawab sebagian — ada beberapa channel yang jelas kontribusinya, tapi masih ada area abu-abu yang membuat keputusan tidak sepenuhnya yakin.</div></div>
+          <div class="q-option" onclick="selectOption(this,4,40,2)"><div class="opt-score os-2">2</div><div class="opt-text">🟢 Bisa menjawab dengan yakin dan bisa menjelaskan alasannya dengan data — ada hierarki channel yang jelas berdasarkan kontribusi terukur.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-panel" id="resultPanel">
+    <div class="result-title">Marketing Health Report</div>
+    <div class="result-sub">Hasil diagnostik CI Marketing — berdasarkan 40 jawaban yang sudah kamu isi.</div>
+    <div id="resultScoreBig" class="result-score-big"></div>
+    <div class="result-layers" id="resultLayers"></div>
+    <div class="result-rec" id="resultRec"></div>
+  </div>
+
+</div>
+
+<!-- FLOATING PROGRESS -->
+<div class="progress-wrap">
+  <span id="progText">0/40 dijawab</span>
+  <div class="prog-bar-bg"><div class="prog-bar-fill" id="progFill" style="width:0%"></div></div>
+</div>
+
+<script>
+const answers = {};
+const maxPerLayer = 20;
+
+function selectOption(el, layer, q, score) {
+  const block = el.closest('.question-item');
+  block.querySelectorAll('.q-option').forEach(o => o.className = 'q-option');
+  el.classList.add('selected-' + score);
+  answers[q] = { layer, score };
+  updateScores();
+}
+
+function getLayerScore(l) {
+  return Object.values(answers).filter(a => a.layer == l).reduce((s, a) => s + a.score, 0);
+}
+
+function updateScores() {
+  const s1 = getLayerScore(1), s2 = getLayerScore(2), s3 = getLayerScore(3), s4 = getLayerScore(4);
+  const total = s1 + s2 + s3 + s4;
+  const answered = Object.keys(answers).length;
+
+  document.getElementById('totalNum').textContent = total;
+  document.getElementById('score1').textContent = s1;
+  document.getElementById('score2').textContent = s2;
+  document.getElementById('score3').textContent = s3;
+  document.getElementById('score4').textContent = s4;
+  document.getElementById('ls1').textContent = s1 + '/20';
+  document.getElementById('ls2').textContent = s2 + '/20';
+  document.getElementById('ls3').textContent = s3 + '/20';
+  document.getElementById('ls4').textContent = s4 + '/20';
+  document.getElementById('fill1').style.width = (s1/20*100) + '%';
+  document.getElementById('fill2').style.width = (s2/20*100) + '%';
+  document.getElementById('fill3').style.width = (s3/20*100) + '%';
+  document.getElementById('fill4').style.width = (s4/20*100) + '%';
+
+  document.getElementById('progText').textContent = answered + '/40 dijawab';
+  document.getElementById('progFill').style.width = (answered/40*100) + '%';
+
+  if (answered === 40) showResult(s1, s2, s3, s4, total);
+}
+
+function showResult(s1, s2, s3, s4, total) {
+  const panel = document.getElementById('resultPanel');
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const configs = [
+    { range: [0,25], label: 'Kondisi Kritis', color: '#DC2626', bg: '#FEE2E2', desc: 'Fondasi marketing belum terbentuk. Uang yang dikeluarkan untuk marketing saat ini kemungkinan besar tidak efisien. Jangan tambah budget sebelum memperbaiki fondasi.' },
+    { range: [26,45], label: 'Perlu Perhatian Serius', color: '#D97706', bg: '#FEF3C7', desc: 'Ada fondasi, tapi ada 1–2 layer yang sangat lemah dan menarik performa keseluruhan ke bawah. Identifikasi layer dengan skor terendah dan perbaiki dulu sebelum scale.' },
+    { range: [46,60], label: 'Cukup Sehat', color: '#1D4ED8', bg: '#EFF6FF', desc: 'Marketing sudah berjalan, tapi ada gap di beberapa area yang menghambat potensi pertumbuhan. Ada peluang besar untuk optimasi dengan effort yang relatif kecil.' },
+    { range: [61,80], label: 'Sehat & Siap Tumbuh', color: '#0A7E6E', bg: '#E6F5F2', desc: 'Fondasi marketing sudah solid. Kamu siap untuk scale up dengan lebih percaya diri. Fokus pada eksperimen dan optimasi berkelanjutan.' },
+  ];
+  const cfg = configs.find(c => total >= c.range[0] && total <= c.range[1]);
+
+  document.getElementById('resultScoreBig').innerHTML = `
+    <div style="background:${cfg.bg};border-radius:14px;padding:28px;">
+      <div class="rsb-num" style="color:${cfg.color}">${total}<span style="font-size:28px;color:${cfg.color}88">/80</span></div>
+      <div class="rsb-label" style="color:${cfg.color}">${cfg.label}</div>
+      <div class="rsb-desc" style="color:#374151">${cfg.desc}</div>
+    </div>`;
+
+  const layerNames = ['Clarity', 'Channel', 'Message', 'Measurement'];
+  const layerColors = ['#DC2626','#D97706','#1D4ED8','#0A7E6E'];
+  const layerScores = [s1, s2, s3, s4];
+  const layerBgs = ['#FEE2E2','#FEF3C7','#EFF6FF','#E6F5F2'];
+  let layerHTML = '';
+  layerScores.forEach((s, i) => {
+    const pct = s / 20 * 100;
+    const status = pct >= 75 ? 'Sehat' : pct >= 50 ? 'Perlu perhatian' : 'Kritis';
+    const statusColor = pct >= 75 ? '#0A7E6E' : pct >= 50 ? '#D97706' : '#DC2626';
+    layerHTML += `<div class="rl-card" style="background:${layerBgs[i]}20;border-color:${layerColors[i]}40">
+      <div class="rl-head">
+        <div class="rl-name" style="color:${layerColors[i]}">${layerNames[i]}</div>
+        <div class="rl-score" style="color:${layerColors[i]}">${s}/20</div>
+      </div>
+      <div class="rl-bar-wrap"><div class="rl-bar" style="width:${pct}%;background:${layerColors[i]}"></div></div>
+      <div class="rl-status" style="color:${statusColor}">${status}</div>
+    </div>`;
+  });
+  document.getElementById('resultLayers').innerHTML = layerHTML;
+
+  const weakest = layerScores.indexOf(Math.min(...layerScores));
+  const weakestName = layerNames[weakest];
+  const recs = [
+    { label: 'Rekomendasi untuk Kondisi Kritis', title: 'Mulai dari fondasi dulu — jangan tambah budget', text: `Skor terendah ada di ${weakestName}. Sebelum menjalankan campaign apapun, CI merekomendasikan sesi Strategy Foundation untuk membangun fondasi yang benar. Menambah budget marketing saat ini hanya akan mempercepat pemborosan.` },
+    { label: 'Rekomendasi untuk Kondisi Perlu Perhatian', title: `Perbaiki ${weakestName} dulu — ini yang paling menarik ke bawah`, text: `Layer ${weakestName} adalah prioritas perbaikan utama dengan skor terendah. Sesi CI Audit 1-on-1 bisa membantu mengidentifikasi langkah konkret yang harus diambil dalam 30 hari ke depan untuk memperkuat layer ini.` },
+    { label: 'Rekomendasi untuk yang Cukup Sehat', title: `Optimasi ${weakestName} untuk membuka potensi yang belum tergali`, text: `Fondasi sudah ada — sekarang saatnya optimasi. Monthly Review bersama tim CI bisa membantu mengidentifikasi "quick wins" di layer ${weakestName} yang bisa memberikan impact signifikan dalam waktu singkat.` },
+    { label: 'Rekomendasi untuk yang Siap Tumbuh', title: 'Saatnya scale dengan percaya diri', text: `Marketing sudah sehat. Layer ${weakestName} masih bisa dioptimasi lebih jauh, tapi kamu sudah siap untuk menjalankan Growth Sprint — program 30 hari untuk mengakselerasi pertumbuhan dengan fondasi yang sudah solid ini.` },
+  ];
+  const rec = recs[configs.findIndex(c => total >= c.range[0] && total <= c.range[1])];
+  document.getElementById('resultRec').innerHTML = `
+    <div class="rr-label">${rec.label}</div>
+    <div class="rr-title">${rec.title}</div>
+    <div class="rr-text">${rec.text}</div>
+    <button class="rr-cta" onclick="alert('Hubungi tim Connecting Indonesia untuk menjadwalkan sesi konsultasi gratis 30 menit berdasarkan hasil diagnostik ini.')">Diskusi hasil ini dengan tim CI →</button>`;
+}
+</script>
+</body>
+</html>
